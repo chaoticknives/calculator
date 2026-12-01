@@ -1,7 +1,7 @@
 // -----------variables
-let num1;
-let num2;
-let operator;
+let num1 = "";
+let num2 = "";
+let operator = "";
 
 let sum; //addition
 let difference; //subtraction
@@ -17,17 +17,18 @@ const smiley = document.querySelector("#smileyBtn");
 const decimal = document.querySelector("#decimalBtn");
 const equals = document.querySelector("#equalBtn");
 
-document.querySelectorAll('button').forEach(element => {
+digits.forEach(element => {
     element.addEventListener('click', () => {
-        updateDisplay(element.textContent);
+        updateInput(element.textContent);
     });
 });
 
-function updateDisplay(input) {
-    console.log("button pressed: " + input);
-    display.textContent = input;
-
+function updateInput(input) {
+        display.textContent += input;
+        num1 += input;
+        console.log(num1);
 }
+
 
 // ------------- operations functions
 function addition (num1, num2) {
