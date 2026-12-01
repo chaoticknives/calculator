@@ -1,3 +1,4 @@
+// -----------variables
 let num1;
 let num2;
 let operator;
@@ -7,8 +8,28 @@ let difference; //subtraction
 let product; //multiplication
 let quotient; //division
 
+const display = document.querySelector(".display")
+const digits = document.querySelectorAll(".digitBtn");
+const clear = document.querySelector("#clearBtn");
+const backspace = document.querySelector("#backspaceBtn");
+const operators = document.querySelectorAll(".operatorBtn");
+const smiley = document.querySelector("#smileyBtn");
+const decimal = document.querySelector("#decimalBtn");
+const equals = document.querySelector("#equalBtn");
 
-//Create a new function operate that takes an operator and two numbers and then calls one of the above functions on the numbers.
+document.querySelectorAll('button').forEach(element => {
+    element.addEventListener('click', () => {
+        updateDisplay(element.textContent);
+    });
+});
+
+function updateDisplay(input) {
+    console.log("button pressed: " + input);
+    display.textContent = input;
+
+}
+
+// ------------- operations functions
 function addition (num1, num2) {
     sum = num1 + num2;
     return sum;
@@ -44,15 +65,16 @@ function operate (operator, num1, num2) {
     }
 }
 
-document.querySelectorAll('button').forEach(element =>{
-  element.addEventListener('click', () =>{
-    buttonChoice(element.textContent);
-  });
+/* document.querySelectorAll('button').forEach(element => {
+    element.addEventListener('click', () => {
+        buttonChoice(element.textContent);
+    });
 });
 
 function buttonChoice(input) {
-  console.log("button pressed: " + input);
-}
+    console.log("button pressed: " + input);
+
+} */
 
 //console.log(operate("+", 10, 5));
 //console.log(operate("-", 10, 5));
