@@ -9,7 +9,6 @@ let product; //multiplication
 let quotient; //division
 
 const display = document.querySelector(".display")
-display.value = 0;
 const digits = document.querySelectorAll(".digitBtn");
 const clear = document.querySelector("#clearBtn");
 const backspace = document.querySelector("#backspaceBtn");
@@ -22,9 +21,9 @@ digits.forEach(element => {
     element.addEventListener('click', () => {
         console.log("Display.value start: " + display.value);
         console.log("Num1 start: " + num1);
-        display.value += element.textContent;
-        num1 = display.value;
-        console.log("Display.value end: " + display.value);
+        display.textContent += element.textContent;
+        num1 = display.textContent;
+        console.log("Display.value end: " + display.textContent);
         console.log("Num1 end: " + num1);
     });
 });
