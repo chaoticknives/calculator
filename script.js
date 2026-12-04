@@ -2,7 +2,7 @@
 let num1 = "";
 let num2 = "";
 let operator = "";
-let ifOperator = false;
+//let ifOperator = false;
 //let isEqual = false;
 
 let sum; //addition
@@ -24,14 +24,10 @@ digits.forEach(element => {
         if (operator === "") {
             display.textContent += element.textContent;
             num1 = Number(display.textContent);
-            console.log("Num1 Before Operator: " + num1);
-            console.log("Num2 Before Operator: " + num2);
         } else {
             display.textContent = "";
             display.textContent += element.textContent;
             num2 = Number(display.textContent);
-            console.log("Num1 Before Operator: " + num1);
-            console.log("Num2 Before Operator: " + num2);
         }
         });
     });
@@ -39,11 +35,9 @@ digits.forEach(element => {
 
 operators.forEach (element => {
     element.addEventListener('click', () =>{
-        console.log("Operator start: " + operator);
         display.textContent = element.textContent;
         operator = display.textContent;
         ifOperator = true;
-        console.log("Operator end: " + operator);
     });
 });
 
@@ -51,25 +45,36 @@ equals.addEventListener('click', () => {
     if (num1 === "" && num2 === "" && operator === "") {
         console.log("Error!");
     } else {
-        operate(num1, num2, operator);
+        if (typeof num1 === "numer") {
+            console.log("num1 is not a number");
+        } else {
+            console.log("num1 is a number")
+        }
+
+        if (typeof num2 === "numer") {
+            console.log("num1 is not a number");
+        } else {
+            console.log("num1 is a number")
+        }
+
+        if (operator === "+") {
+            console.log("is a plus");
+        } else {
+            console.log("fuck");
+        }
+
+        console.log("Num1: " + num1);
+        console.log("Num2: " + num2);
+        console.log("Operator: " + operator);
+        console.log("Equation: " + num1 + " " + operator + " " + num2 + " = " + operate(operator, num1, num2));
     }
 });
-
-
-/* operators.forEach (element => {
-    element.addEventListener('click', () =>{
-        console.log("Operator start: " + operator);
-        display.textContent = element.textContent;
-        operator = display.textContent;
-        ifOperator = true;
-        console.log("Operator end: " + operator);
-    });
-}); */
 
 // ------------- operations functions
 function addition (num1, num2) {
     sum = num1 + num2;
     return sum;
+    console.log("Sum: " + sum);
 }
 
 function subtraction (num1, num2) {
@@ -89,15 +94,19 @@ function division (num1, num2) {
 
 function operate (operator, num1, num2) {
     if (operator === "+") {
+        display.textContent = addition(num1, num2);
         return addition(num1, num2);
     }
     else if (operator === "-") {
+        display.textContent = subtraction(num1, num2);
         return subtraction (num1, num2);
     }
     else if (operator === "*") {
+        display.textContent = multiplication(num1, num2);
         return multiplication(num1, num2);
     }
     else if (operator === "/") {
+        display.textContent = division(num1, num2);
         return division(num1, num2);
     }
 }
