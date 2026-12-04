@@ -1,7 +1,8 @@
 // -----------variables
 let num1 = "";
 let num2 = "";
-let operator = "";
+let operator = undefined;
+let isEqual = false;
 
 let sum; //addition
 let difference; //subtraction
@@ -17,14 +18,34 @@ const smiley = document.querySelector("#smileyBtn");
 const decimal = document.querySelector("#decimalBtn");
 const equals = document.querySelector("#equalBtn");
 
-digits.forEach(element => {
-    element.addEventListener('click', () => {
-        console.log("Display.value start: " + display.value);
-        console.log("Num1 start: " + num1);
-        display.textContent += element.textContent;
-        num1 = display.textContent;
-        console.log("Display.value end: " + display.textContent);
-        console.log("Num1 end: " + num1);
+function createEquation () {
+    while operator === undefined (
+        getNumOne();
+    )
+
+    console.log("Num1 final: " + num1);
+    console.log("Operator: " + operator);
+}
+
+function getNumOne() {
+    digits.forEach(element => {
+        element.addEventListener('click', () => {
+            console.log("Display.value start: " + display.textContent);
+            console.log("Num1 start: " + num1);
+            display.textContent += element.textContent;
+            num1 = display.textContent;
+            console.log("Display.value end: " + display.textContent);
+            console.log("Num1 end: " + num1);
+        });
+    });
+}
+
+operators.forEach (element => {
+    element.addEventListener('click', () =>{
+        console.log("Operator start: " + operator);
+        display.textContent = element.textContent;
+        operator = display.textContent;
+        console.log("Operator end: " + operator);
     });
 });
 
