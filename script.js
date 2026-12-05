@@ -69,6 +69,13 @@ clear.addEventListener('click', () => {
     display.textContent = "";
 });
 
+smiley.addEventListener('click', () => {
+    display.textContent = ":D"; 
+    num1 = "";
+    num2 = "";
+    operator = "";
+});
+
 // ------------- operations functions
 function addition (num1, num2) {
     sum = num1 + num2;
