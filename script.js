@@ -3,7 +3,7 @@ let num1 = "";
 let num2 = "";
 let operator = "";
 //let ifOperator = false;
-//let isEqual = false;
+let isEqualUsed = false;
 
 let sum; //addition
 let difference; //subtraction
@@ -22,10 +22,16 @@ const equals = document.querySelector("#equalBtn");
 digits.forEach(element => {
     element.addEventListener('click', () => {
         if (operator === "") {
+            if (isEqualUsed === true) {
+                display.textContent = "";
+                isEqualUsed = false;
+            }
             display.textContent += element.textContent;
             num1 = Number(display.textContent);
         } else {
-            //display.textContent = "";
+            if (num2 === "") {
+                display.textContent = "";
+            }
             display.textContent += element.textContent;
             num2 = Number(display.textContent);
         }
@@ -36,20 +42,16 @@ digits.forEach(element => {
 operators.forEach (element => {
     element.addEventListener('click', () => {
         operator = element.textContent;
-        console.log(operator);
         display.textContent = element.textContent;
     });
 });
 
 equals.addEventListener('click', () => {
-    console.log("Num1: " + num1);
-    console.log("Num2: " + num2);
-    console.log("Operator: " + operator)
-    console.log(operate(operator,  num1, num2));
     operate(operator, num1, num2);
     num1 = "";
     num2 = "";
     operator = "";
+    isEqualUsed = true;
 });
 
 clear.addEventListener('click', () => {
