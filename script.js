@@ -25,49 +25,38 @@ digits.forEach(element => {
             display.textContent += element.textContent;
             num1 = Number(display.textContent);
         } else {
-            display.textContent = "";
+            //display.textContent = "";
             display.textContent += element.textContent;
             num2 = Number(display.textContent);
         }
-        });
     });
+});
 
 
 operators.forEach (element => {
-    element.addEventListener('click', () =>{
+    element.addEventListener('click', () => {
+        operator = element.textContent;
+        console.log(operator);
         display.textContent = element.textContent;
-        operator = display.textContent;
-        ifOperator = true;
     });
 });
 
 equals.addEventListener('click', () => {
-    if (num1 === "" && num2 === "" && operator === "") {
-        console.log("Error!");
-    } else {
-        if (typeof num1 === "numer") {
-            console.log("num1 is not a number");
-        } else {
-            console.log("num1 is a number")
-        }
+    console.log("Num1: " + num1);
+    console.log("Num2: " + num2);
+    console.log("Operator: " + operator)
+    console.log(operate(operator,  num1, num2));
+    operate(operator, num1, num2);
+    num1 = "";
+    num2 = "";
+    operator = "";
+});
 
-        if (typeof num2 === "numer") {
-            console.log("num1 is not a number");
-        } else {
-            console.log("num1 is a number")
-        }
-
-        if (operator === "+") {
-            console.log("is a plus");
-        } else {
-            console.log("fuck");
-        }
-
-        console.log("Num1: " + num1);
-        console.log("Num2: " + num2);
-        console.log("Operator: " + operator);
-        console.log("Equation: " + num1 + " " + operator + " " + num2 + " = " + operate(operator, num1, num2));
-    }
+clear.addEventListener('click', () => {
+    num1 = "";
+    num2 = "";
+    operator = "";
+    display.textContent = "";
 });
 
 // ------------- operations functions
@@ -110,8 +99,3 @@ function operate (operator, num1, num2) {
         return division(num1, num2);
     }
 }
-
-//console.log(operate("+", 10, 5));
-//console.log(operate("-", 10, 5));
-//console.log(operate("*", 10, 5));
-//console.log(operate("/", 10, 5));
