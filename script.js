@@ -41,12 +41,20 @@ digits.forEach(element => {
 
 operators.forEach (element => {
     element.addEventListener('click', () => {
+        if (num1 != "" && operator != "" && num2 != "") {
+            num1 = Number(operate(operator, num1, num2));
+            num2 = "";
+            operator = "";
+        }
         operator = element.textContent;
-        display.textContent = element.textContent;
+        display.textContent = element.textContent; 
     });
 });
 
 equals.addEventListener('click', () => {
+    console.log("Num1: " + num1);
+    console.log("Num2: " + num2);
+    console.log("Operator: " + operator);
     operate(operator, num1, num2);
     num1 = "";
     num2 = "";
@@ -65,7 +73,6 @@ clear.addEventListener('click', () => {
 function addition (num1, num2) {
     sum = num1 + num2;
     return sum;
-    console.log("Sum: " + sum);
 }
 
 function subtraction (num1, num2) {
