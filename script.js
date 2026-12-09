@@ -23,7 +23,7 @@ digits.forEach(element => {
     element.addEventListener('click', () => {
         if (operator === "") {
             if (isEqualUsed === true) {
-                display.textContent = "";
+                display.textContent = "test";
                 isEqualUsed = false;
             }
             display.textContent += element.textContent;
@@ -45,9 +45,9 @@ operators.forEach (element => {
             num1 = Number(operate(operator, num1, num2));
             num2 = "";
             operator = "";
-        }
+        } 
         operator = element.textContent;
-        display.textContent = element.textContent; 
+        display.textContent = element.textContent;  
     });
 });
 
@@ -98,20 +98,22 @@ function division (num1, num2) {
 }
 
 function operate (operator, num1, num2) {
-    if (operator === "+") {
-        display.textContent = addition(num1, num2);
-        return addition(num1, num2);
-    }
-    else if (operator === "-") {
-        display.textContent = subtraction(num1, num2);
-        return subtraction (num1, num2);
-    }
-    else if (operator === "*") {
-        display.textContent = multiplication(num1, num2);
-        return multiplication(num1, num2);
-    }
-    else if (operator === "/") {
-        display.textContent = division(num1, num2);
-        return division(num1, num2);
+    switch(operator) {
+        case "+":
+            display.textContent = addition(num1, num2);
+            return addition(num1, num2);
+            break;
+        case "-":
+            display.textContent = subtraction(num1, num2);
+            return subtraction(num1, num2);
+            break;
+        case "*":
+            display.textContent = multiplicaton(num1, num2);
+            return multiplication(num1, num2);
+            break;
+        case "/":
+            display.textcontent = division(num1, num2);
+            return division(num1, num2);
+            break;
     }
 }
