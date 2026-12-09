@@ -22,6 +22,11 @@ const equals = document.querySelector("#equalBtn");
 digits.forEach(element => {
     element.addEventListener('click', () => {
         if (operator === "") {
+                // allows user to input a new equation w/o clearing
+                if (isEqualUsed === true) {
+                display.textContent = "";
+                isEqualUsed = false;
+                }   
             display.textContent += element.textContent;
             num1 = Number(display.textContent);
         } else {
@@ -41,7 +46,8 @@ operators.forEach (element => {
             num1 = Number(operate(operator, num1, num2));
             num2 = "";
             operator = "";
-        } 
+            display.textContent = num1 + operator
+        } else
         operator = element.textContent;
         display.textContent = element.textContent;  
     });
