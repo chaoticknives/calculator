@@ -22,10 +22,6 @@ const equals = document.querySelector("#equalBtn");
 digits.forEach(element => {
     element.addEventListener('click', () => {
         if (operator === "") {
-            if (isEqualUsed === true) {
-                display.textContent = "test";
-                isEqualUsed = false;
-            }
             display.textContent += element.textContent;
             num1 = Number(display.textContent);
         } else {
