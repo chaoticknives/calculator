@@ -1,3 +1,9 @@
+/* console log tests
+console.log("Num1: " + num1);
+console.log("Num2: " + num2);
+console.log("Operator: " + operator);
+*/
+
 // -----------variables
 let num1 = "";
 let num2 = "";
@@ -11,7 +17,7 @@ let product; //multiplication
 let quotient; //division
 
 const display = document.querySelector(".display");
-const fullDisplay = document.querySelector(".fullDisplay");
+//const fullDisplay = document.querySelector(".fullDisplay");
 const digits = document.querySelectorAll(".digitBtn");
 const clear = document.querySelector("#clearBtn");
 const backspace = document.querySelector("#backspaceBtn");
@@ -26,12 +32,12 @@ digits.forEach(element => {
             //allows user to do new equation w/o clearing
             if (isEqualUsed === true) {
                 display.textContent = "";
-                fullDisplay.textContent = "";
+                //fullDisplay.textContent = "";
                 isEqualUsed = false;
             }
 
             display.textContent += element.textContent;
-            fullDisplay.textContent += element.textContent;
+            //fullDisplay.textContent += element.textContent;
             num1 = Number(display.textContent);
         } else {
             // clearing operator from display
@@ -39,27 +45,25 @@ digits.forEach(element => {
                 display.textContent = "";
             }
 
-            fullDisplay.textContent += element.textContent;
+            //fullDisplay.textContent += element.textContent;
             display.textContent += element.textContent;
             num2 = Number(display.textContent);
         }
     });
 });
 
-/* decimal.addEventListener('click', () => {
-    if (num1 === "") {
+decimal.addEventListener('click', () => {
+    /* if (num1 === "") {
         display.textContent = "0";
-    } else {
-        display.textContent += decimal.textContent;
     }
-
+    
     if (num2 === "") {
-        display.textContent = "0";
-        //num2 = 0;
-    }
+        display.textContent  = "0";
+    } */
 
-    //display.textContent += decimal.textContent;
-}); */
+    //fullDisplay.textContent += decimal.textContent;
+    display.textContent += decimal.textContent;
+});
 
 
 operators.forEach (element => {
@@ -72,7 +76,7 @@ operators.forEach (element => {
             operator = "";
         }
         operator = element.textContent;
-        fullDisplay.textContent += element.textContent;
+        //fullDisplay.textContent += element.textContent;
         display.textContent = element.textContent; 
     });
 });
@@ -124,22 +128,22 @@ function operate (operator, num1, num2) {
     switch(operator) {
         case "+":
             display.textContent = addition(num1, num2);
-            fullDisplay.textContent += "=" + addition(num1, num2);
+            //fullDisplay.textContent += "=" + addition(num1, num2);
             return addition(num1, num2);
             break;
         case "-":
             display.textContent = subtraction(num1, num2);
-            fullDisplay.textContent += "=" + subtraction(num1, num2);
+            //fullDisplay.textContent += "=" + subtraction(num1, num2);
             return subtraction(num1, num2);
             break;
         case "*":
             display.textContent = multiplication(num1, num2);
-            fullDisplay.textContent += "=" + multiplication(num1, num2);
+            //fullDisplay.textContent += "=" + multiplication(num1, num2);
             return multiplication(num1, num2);
             break;
         case "/":
             display.textContent = division(num1, num2);
-            fullDisplay.textContent += "=" + division(num1, num2);
+            //fullDisplay.textContent += "=" + division(num1, num2);
             return division(num1, num2);
             break;
     }
