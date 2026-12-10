@@ -8,8 +8,9 @@ console.log("Operator: " + operator);
 let num1 = "";
 let num2 = "";
 let operator = "";
-//let ifOperator = false;
+let isOperatorUsed = false;
 let isEqualUsed = false;
+let isDecimalUsed = false;
 
 let sum; //addition
 let difference; //subtraction
@@ -41,8 +42,9 @@ digits.forEach(element => {
             num1 = Number(display.textContent);
         } else {
             // clearing operator from display
-            if (num2 === "" || num2 === 0) {
+            if (isOperatorUsed === true) {
                 display.textContent = "";
+                isOperatorUsed = false;
             }
 
             //fullDisplay.textContent += element.textContent;
@@ -53,16 +55,14 @@ digits.forEach(element => {
 });
 
 decimal.addEventListener('click', () => {
-    /* if (num1 === "") {
-        display.textContent = "0";
+    if (isOperatorUsed === true) {
+        display.textContent = "";
+        isOperatorUsed = false;
     }
-    
-    if (num2 === "") {
-        display.textContent  = "0";
-    } */
 
     //fullDisplay.textContent += decimal.textContent;
     display.textContent += decimal.textContent;
+    isDecimalUsed = true;
 });
 
 
@@ -78,6 +78,7 @@ operators.forEach (element => {
         operator = element.textContent;
         //fullDisplay.textContent += element.textContent;
         display.textContent = element.textContent; 
+        isOperatorUsed = true;
     });
 });
 
@@ -87,6 +88,7 @@ equals.addEventListener('click', () => {
     num2 = "";
     operator = "";
     isEqualUsed = true;
+    isOperatorUsed = false;
 });
 
 clear.addEventListener('click', () => {
