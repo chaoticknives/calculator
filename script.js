@@ -10,7 +10,8 @@ let difference; //subtraction
 let product; //multiplication
 let quotient; //division
 
-const display = document.querySelector(".display")
+const display = document.querySelector(".display");
+const fullDisplay = document.querySelector(".fullDisplay");
 const digits = document.querySelectorAll(".digitBtn");
 const clear = document.querySelector("#clearBtn");
 const backspace = document.querySelector("#backspaceBtn");
@@ -22,41 +23,61 @@ const equals = document.querySelector("#equalBtn");
 digits.forEach(element => {
     element.addEventListener('click', () => {
         if (operator === "") {
-                // allows user to input a new equation w/o clearing
-                if (isEqualUsed === true) {
+            //allows user to do new equation w/o clearing
+            if (isEqualUsed === true) {
                 display.textContent = "";
+                fullDisplay.textContent = "";
                 isEqualUsed = false;
-                }   
+            }
+
             display.textContent += element.textContent;
+            fullDisplay.textContent += element.textContent;
             num1 = Number(display.textContent);
         } else {
-            if (num2 === "") {
+            // clearing operator from display
+            if (num2 === "" || num2 === 0) {
                 display.textContent = "";
             }
+
+            fullDisplay.textContent += element.textContent;
             display.textContent += element.textContent;
             num2 = Number(display.textContent);
         }
     });
 });
 
+/* decimal.addEventListener('click', () => {
+    if (num1 === "") {
+        display.textContent = "0";
+    } else {
+        display.textContent += decimal.textContent;
+    }
+
+    if (num2 === "") {
+        display.textContent = "0";
+        //num2 = 0;
+    }
+
+    //display.textContent += decimal.textContent;
+}); */
+
 
 operators.forEach (element => {
     element.addEventListener('click', () => {
+        // allows multi step operation
         if (num1 != "" && operator != "" && num2 != "") {
             num1 = Number(operate(operator, num1, num2));
+            display.textContent = num1 + operator;
             num2 = "";
             operator = "";
-            display.textContent = num1 + operator
-        } else
+        }
         operator = element.textContent;
-        display.textContent = element.textContent;  
+        fullDisplay.textContent += element.textContent;
+        display.textContent = element.textContent; 
     });
 });
 
 equals.addEventListener('click', () => {
-    console.log("Num1: " + num1);
-    console.log("Num2: " + num2);
-    console.log("Operator: " + operator);
     operate(operator, num1, num2);
     num1 = "";
     num2 = "";
@@ -103,18 +124,22 @@ function operate (operator, num1, num2) {
     switch(operator) {
         case "+":
             display.textContent = addition(num1, num2);
+            fullDisplay.textContent += "=" + addition(num1, num2);
             return addition(num1, num2);
             break;
         case "-":
             display.textContent = subtraction(num1, num2);
+            fullDisplay.textContent += "=" + subtraction(num1, num2);
             return subtraction(num1, num2);
             break;
         case "*":
-            display.textContent = multiplicaton(num1, num2);
+            display.textContent = multiplication(num1, num2);
+            fullDisplay.textContent += "=" + multiplication(num1, num2);
             return multiplication(num1, num2);
             break;
         case "/":
-            display.textcontent = division(num1, num2);
+            display.textContent = division(num1, num2);
+            fullDisplay.textContent += "=" + division(num1, num2);
             return division(num1, num2);
             break;
     }
