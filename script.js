@@ -83,12 +83,11 @@ operators.forEach (element => {
 });
 
 equals.addEventListener('click', () => {
-    operate(operator, num1, num2);
-    num1 = "";
-    num2 = "";
-    operator = "";
-    isEqualUsed = true;
-    isOperatorUsed = false;
+        operate(operator, num1, num2);
+        num1 = "";
+        num2 = "";
+        operator = "";
+        isEqualUsed = true;
 });
 
 clear.addEventListener('click', () => {
@@ -130,6 +129,7 @@ function operate (operator, num1, num2) {
     switch(operator) {
         case "+":
             display.textContent = addition(num1, num2);
+            console.log(addition(num1, num2));
             //fullDisplay.textContent += "=" + addition(num1, num2);
             return addition(num1, num2);
             break;
