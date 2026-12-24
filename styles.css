@@ -1,0 +1,54 @@
+* {
+    box-sizing: border-box;
+    font-family: sans-serif; 
+}
+
+h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.body {
+    display: flex;
+}
+
+.calculator {
+    position: relative;
+    height: auto;
+    width: auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 30px #000;
+}
+
+.about {
+    width: 200px;
+    margin: 0px 50px;
+}
+
+.fullDisplay,
+.display {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin: 0 10px;
+    height: 50px;
+    width: 150px;
+    padding: 10px 20px;
+    border: 1px solid black;
+}
+
+.buttons {
+    margin: 0 10px;
+    outline: solid blue 2px;
+}
+
+.calcRow {
+    outline: solid red 2px;
+}
+
+button {
+    outline: solid green 2px;
+}
+

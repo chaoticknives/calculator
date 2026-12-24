@@ -21,7 +21,6 @@ const display = document.querySelector(".display");
 const fullDisplay = document.querySelector(".fullDisplay");
 const digits = document.querySelectorAll(".digitBtn");
 const clear = document.querySelector("#clearBtn");
-const backspace = document.querySelector("#backspaceBtn");
 const operators = document.querySelectorAll(".operatorBtn");
 const smiley = document.querySelector("#smileyBtn");
 const decimal = document.querySelector("#decimalBtn");
