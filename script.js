@@ -82,16 +82,22 @@ operators.forEach (element => {
 });
 
 equals.addEventListener('click', () => {
+
+    if (num2 === 0) {
+        display.textContent = "Error!";
+        console.log("error!");
+        num1 = "";
+        num2 = "";
+        operator = "";
+        isEqualUsed = true;
+    } 
     if (num1 != "" && operator != "" && num2 != "") {
         operate(operator, num1, num2);
         num1 = "";
         num2 = "";
         operator = "";
-        isEqualUsed = true;
+     {} isEqualUsed = true;
     }
-    console.log("Num1: " + num1);
-console.log("Num2: " + num2);
-console.log("Operator: " + operator);
 });
 
 clear.addEventListener('click', () => {
@@ -127,7 +133,7 @@ function multiplication (num1, num2) {
 
 function division (num1, num2) {
     quotient = num1 / num2;
-    return quotient;
+return quotient;
 }
 
 function operate (operator, num1, num2) {
@@ -149,9 +155,16 @@ function operate (operator, num1, num2) {
             return multiplication(num1, num2);
             break;
         case "/":
+            if (num2 === 0) {
+                display.textContent = "Can't divide by 0!";
+                console.log("hi!");
+                return;
+                break;
+            } else {
             display.textContent = division(num1, num2);
             fullDisplay.textContent += "=" + division(num1, num2);
             return division(num1, num2);
             break;
+            }
     }
 }
