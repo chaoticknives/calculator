@@ -85,7 +85,6 @@ equals.addEventListener('click', () => {
 
     if (num2 === 0) {
         display.textContent = "Error!";
-        console.log("error!");
         num1 = "";
         num2 = "";
         operator = "";
@@ -118,22 +117,22 @@ smiley.addEventListener('click', () => {
 // ------------- operations functions
 function addition (num1, num2) {
     sum = num1 + num2;
-    return sum;
+    return sum.toFixed(5);
 }
 
 function subtraction (num1, num2) {
     difference = num1 - num2;
-    return difference;
+    return difference.toFixed(5);
 }
 
 function multiplication (num1, num2) {
     product = num1 * num2;
-    return product;
+    return product.toFixed(5);
 }
 
 function division (num1, num2) {
     quotient = num1 / num2;
-return quotient;
+    return quotient.toFixed(5);
 }
 
 function operate (operator, num1, num2) {
