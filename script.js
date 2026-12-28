@@ -11,6 +11,7 @@ let operator = "";
 let isOperatorUsed = false;
 let isEqualUsed = false;
 let isDecimalUsed = false;
+let isSmileyUsed = false;
 
 let sum; //addition
 let difference; //subtraction
@@ -29,6 +30,12 @@ const equals = document.querySelector("#equalBtn");
 digits.forEach(element => {
     element.addEventListener('click', () => {
         if (operator === "") {
+
+            if (isSmileyUsed === true) {
+                display.textContent = "";
+                fullDisplay.textContent = "";
+                isEqualUsed = false;
+            }
             //allows user to do new equation w/o clearing
             if (isEqualUsed === true) {
                 display.textContent = "";
@@ -112,6 +119,7 @@ smiley.addEventListener('click', () => {
     num1 = "";
     num2 = "";
     operator = "";
+    isSmileyUsed = true;
 });
 
 // ------------- operations functions
