@@ -155,16 +155,9 @@ function operate (operator, num1, num2) {
             return multiplication(num1, num2);
             break;
         case "/":
-            if (num2 === 0) {
-                display.textContent = "Can't divide by 0!";
-                console.log("hi!");
-                return;
-                break;
-            } else {
             display.textContent = division(num1, num2);
             fullDisplay.textContent += "=" + division(num1, num2);
             return division(num1, num2);
             break;
-            }
     }
 }
